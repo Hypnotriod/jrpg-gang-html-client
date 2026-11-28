@@ -269,20 +269,20 @@ export default class GameObjectRenderer {
         let result = '';
         if (this.isUnitData(data)) {
             result += this.header('Resistance', 1);
-            result += this.keyValueExtra('Stabbing', this.actionService.resistanceTotalValue(data, 'stabbing'));
-            result += this.keyValueExtra('Cutting', this.actionService.resistanceTotalValue(data, 'cutting'));
-            result += this.keyValueExtra('Crushing', this.actionService.resistanceTotalValue(data, 'crushing'));
-            result += this.keyValueExtra('Fire', this.actionService.resistanceTotalValue(data, 'fire'));
-            result += this.keyValueExtra('Cold', this.actionService.resistanceTotalValue(data, 'cold'));
-            result += this.keyValueExtra('Lightning', this.actionService.resistanceTotalValue(data, 'lightning'));
-            result += this.keyValueExtra('Acid', this.actionService.resistanceTotalValue(data, 'acid'));
-            result += this.keyValueExtra('Poison', this.actionService.resistanceTotalValue(data, 'poison'));
-            result += this.keyValueExtra('Exhaustion', this.actionService.resistanceTotalValue(data, 'exhaustion'));
-            result += this.keyValueExtra('ManaDrain', this.actionService.resistanceTotalValue(data, 'manaDrain'));
-            result += this.keyValueExtra('Bleeding', this.actionService.resistanceTotalValue(data, 'bleeding'));
-            result += this.keyValueExtra('Fear', this.actionService.resistanceTotalValue(data, 'fear'));
-            result += this.keyValueExtra('Curse', this.actionService.resistanceTotalValue(data, 'curse'));
-            result += this.keyValueExtra('Madness', this.actionService.resistanceTotalValue(data, 'madness'));
+            result += this.keyValueExtraResistance('Stabbing', this.actionService.resistanceTotalValue(data, 'stabbing'));
+            result += this.keyValueExtraResistance('Cutting', this.actionService.resistanceTotalValue(data, 'cutting'));
+            result += this.keyValueExtraResistance('Crushing', this.actionService.resistanceTotalValue(data, 'crushing'));
+            result += this.keyValueExtraResistance('Fire', this.actionService.resistanceTotalValue(data, 'fire'));
+            result += this.keyValueExtraResistance('Cold', this.actionService.resistanceTotalValue(data, 'cold'));
+            result += this.keyValueExtraResistance('Lightning', this.actionService.resistanceTotalValue(data, 'lightning'));
+            result += this.keyValueExtraResistance('Acid', this.actionService.resistanceTotalValue(data, 'acid'));
+            result += this.keyValueExtraResistance('Poison', this.actionService.resistanceTotalValue(data, 'poison'));
+            result += this.keyValueExtraResistance('Exhaustion', this.actionService.resistanceTotalValue(data, 'exhaustion'));
+            result += this.keyValueExtraResistance('ManaDrain', this.actionService.resistanceTotalValue(data, 'manaDrain'));
+            result += this.keyValueExtraResistance('Bleeding', this.actionService.resistanceTotalValue(data, 'bleeding'));
+            result += this.keyValueExtraResistance('Fear', this.actionService.resistanceTotalValue(data, 'fear'));
+            result += this.keyValueExtraResistance('Curse', this.actionService.resistanceTotalValue(data, 'curse'));
+            result += this.keyValueExtraResistance('Madness', this.actionService.resistanceTotalValue(data, 'madness'));
         }
         return result;
     }
@@ -435,6 +435,19 @@ export default class GameObjectRenderer {
 
     protected keyValueExtra(key: string, value: [number, number]): string {
         key = this.capitalize(key);
+        return !value[1] ?
+            (value[0]
+                ? `<span class="orange-text text-lighten-1">${key}</span>: ${value[0]}<br>`
+                : `<span class="orange-text text-lighten-1">${key}</span>: <span class="grey-text">${value[0]}</span><br>`
+            ) :
+            `<span class="orange-text text-lighten-1">${key}</span>: <span class="${value[1] > 0 ? 'green-text' : 'red-text'} text-lighten-2">${Math.max(0, value[0] + value[1])}</span> <br>`;
+    }
+
+    protected keyValueExtraResistance(key: string, value: [number, number]): string {
+        key = this.capitalize(key);
+        if (value[0] >= 1000) {
+            return `<span class="orange-text text-lighten-1">${key}</span>: <span class="purple-text text-lighten-2">Immune</span><br>`;
+        }
         return !value[1] ?
             (value[0]
                 ? `<span class="orange-text text-lighten-1">${key}</span>: ${value[0]}<br>`
