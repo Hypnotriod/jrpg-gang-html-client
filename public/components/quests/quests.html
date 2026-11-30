@@ -1,5 +1,5 @@
 <div class="quests-wrapper">
-    <div class="row grey-text">
+    <div class="row grey-text" style="margin-bottom: 10px;">
         <button id="button_configurator" class="btn purple darken-2 s12 right">Back</button>
         <b><img src="./assets/icons/info.png" style="height:24px; vertical-align: middle; padding-bottom: 4px;" />
             Take a few<span class="green-text">Quests</span>before descending into the abyss of the<span
@@ -7,7 +7,11 @@
             Some quests may require a higher character level. New quests may appear after completing the current ones.
         </b>
     </div>
-    <div class="row">
+    <label class="grey-text text-lighten-4">
+        <input id="checkbox_filter_available" type="checkbox" class="filled-in"/>
+        <span style="padding-left: 24px;"> Show only available</span>
+    </label>
+    <div class="row" style="margin-top: 6px;">
         <div id="quests_list_container" class="quests-list-container col s12"></div>
     </div>
 </div>

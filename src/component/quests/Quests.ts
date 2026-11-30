@@ -3,7 +3,7 @@ import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../serv
 import Component from '../Component';
 import { QuestsActionData, QuestsStatusData, Response, ResponseStatus } from '../../dto/responces';
 import { component } from '../decorator/decorator';
-import { BUTTON_CONFIGURATOR, QUESTS_LIST_CONTAINER } from '../../constants/Components';
+import { BUTTON_CONFIGURATOR, CHECKBOX_FILTER_AVAILABLE, QUESTS_LIST_CONTAINER } from '../../constants/Components';
 import Button from '../ui/button/Button';
 import UnitConfigurator from '../unitconfigurator/UnitConfigurator';
 import { RequestType } from '../../dto/requests';
@@ -12,13 +12,17 @@ import { ActionType, GameQuestStatus, UnitQuestStatus } from '../../domain/domai
 import GameStateService from '../../service/GameStateService';
 import { SoundName, SoundService } from '../../service/SoundService';
 import { startLoaderAnimation, stopLoaderAnimation, timeout } from '../../utils/utils';
+import Checkbox from '../ui/checkbox/Checkbox';
 
 @injectable()
 @singleton()
 export default class Quests extends Component implements ServerCommunicatorHandler {
     @component(BUTTON_CONFIGURATOR)
     private readonly configuratorButton: Button;
+    @component(CHECKBOX_FILTER_AVAILABLE)
+    private readonly checkboxFilterAvailable: Checkbox;
     private quests: Quest[] = [];
+    private questsStatus: QuestsStatusData;
 
     constructor(
         private readonly communicator: ServerCommunicatorService,
@@ -34,6 +38,7 @@ export default class Quests extends Component implements ServerCommunicatorHandl
             RequestType.QUESTS_STATUS,
             RequestType.QUEST_ACTION
         ], this);
+        this.checkboxFilterAvailable.onChange = target => this.update(this.questsStatus);
     }
 
 
@@ -74,13 +79,16 @@ export default class Quests extends Component implements ServerCommunicatorHandl
     }
 
     protected update(questsStatus: QuestsStatusData): void {
+        this.questsStatus = questsStatus;
+        const unit = this.state.userState.unit;
+        const filter = this.checkboxFilterAvailable.checked;
         this.quests.forEach(quest => quest.destroy());
-        this.quests = [];
-        this.quests = this.quests.concat(
-            questsStatus.quests.quests
-                .filter(quest => quest.status !== UnitQuestStatus.COMPLETED)
-                .map(quest => this.createQuest(quest))
-        );
+        this.quests = questsStatus.quests.quests
+            .filter(quest => quest.status !== UnitQuestStatus.COMPLETED)
+            .filter(q => !filter ||
+                (q.status === UnitQuestStatus.INACTIVE && this.state.checkRequirements(unit, q.activation.requirements)) ||
+                this.state.checkRequirements(unit, q.completion.requirements))
+            .map(quest => this.createQuest(quest));
     }
 
     protected createQuest(status: GameQuestStatus): Quest {

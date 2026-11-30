@@ -1,5 +1,5 @@
 import { delay, inject, injectable, singleton } from 'tsyringe';
-import { BUTTON_CONFIGURATOR, JOBS_LIST_CONTAINER } from '../../constants/Components';
+import { BUTTON_CONFIGURATOR, CHECKBOX_FILTER_AVAILABLE, JOBS_LIST_CONTAINER } from '../../constants/Components';
 import { EmploymentStatus, PlayerJob } from '../../domain/domain';
 import { RequestType } from '../../dto/requests';
 import { JobStatusData, Response } from '../../dto/responces';
@@ -12,13 +12,17 @@ import UnitConfigurator from '../unitconfigurator/UnitConfigurator';
 import Job from './Job';
 import { MusicName, SoundService } from '../../service/SoundService';
 import { startLoaderAnimation, stopLoaderAnimation, timeout } from '../../utils/utils';
+import Checkbox from '../ui/checkbox/Checkbox';
 
 @injectable()
 @singleton()
 export default class Jobs extends Component implements ServerCommunicatorHandler {
     @component(BUTTON_CONFIGURATOR)
     private readonly configuratorButton: Button;
+    @component(CHECKBOX_FILTER_AVAILABLE)
+    private readonly checkboxFilterAvailable: Checkbox;
     private jobs: Job[] = [];
+    private jobsStatus: JobStatusData;
 
     constructor(
         private readonly communicator: ServerCommunicatorService,
@@ -30,6 +34,7 @@ export default class Jobs extends Component implements ServerCommunicatorHandler
     protected initialize(): void {
         this.hide();
         this.configuratorButton.onClick = target => this.goToUnitConfig();
+        this.checkboxFilterAvailable.onChange = target => this.update(this.jobsStatus);
         this.communicator.subscribe([RequestType.JOBS_STATUS, RequestType.APPLY_FOR_A_JOB, RequestType.COMPLETE_JOB, RequestType.QUIT_JOB], this);
     }
 
@@ -56,15 +61,25 @@ export default class Jobs extends Component implements ServerCommunicatorHandler
     }
 
     protected update(jobsStatus: JobStatusData): void {
+        this.jobsStatus = jobsStatus;
         const employment: EmploymentStatus = jobsStatus.employment;
+        const filter = this.checkboxFilterAvailable.checked;
+        const unit = this.state.userState.unit;
         this.jobs.forEach(job => job.destroy());
         employment.availableJobs = employment.availableJobs.filter(j => j.code !== employment.currentJob?.code);
         this.jobs = [];
         this.configuratorButton.enabled = !employment.isComplete && !employment.isInProgress;
         if (employment.currentJob) {
             this.jobs.push(this.createJob(employment.currentJob, employment));
+            this.checkboxFilterAvailable.disable();
+        } else {
+            this.checkboxFilterAvailable.enable();
         }
-        this.jobs = this.jobs.concat(employment.availableJobs.map(jobConfig => this.createJob(jobConfig, employment)));
+        this.jobs = this.jobs.concat(
+            employment.availableJobs
+                .filter(j => !filter || this.state.checkRequirements(unit, j.requirements))
+                .map(jobConfig => this.createJob(jobConfig, employment))
+        );
     }
 
     protected createJob(jobConfig: PlayerJob, employment: EmploymentStatus): Job {
