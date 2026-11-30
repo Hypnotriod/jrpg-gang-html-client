@@ -17,6 +17,6 @@
 }
 
 .quests-list-container {
-    max-height: 500px;
+    max-height: 480px;
     overflow-y: auto;
 }
