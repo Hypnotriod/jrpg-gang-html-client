@@ -1,5 +1,5 @@
 import { container, injectable } from 'tsyringe';
-import { HEALTH_BAR, ICON, ICON_BLEEDING, ICON_CURRENT, ICON_EFFECT, ICON_EXPERIENCE, ICON_FIRE, ICON_HIT, ICON_LIGHTING, ICON_MISSED, ICON_POISON, ICON_COLD, ICON_STUNNED, LABEL_ACTION_POINTS, LABEL_EXP, LABEL_HIT_HP, LABEL_TURN_ORDER, MANA_BAR, STAMINA_BAR, ICON_HEALTH, ICON_STAMINA, ICON_MANA, ICON_TARGET, LABEL_HIT_CHANCE, ICON_UNREACHABLE, ICON_FOOD, ICON_NO_STAMINA, LABEL_CRITICAL_HIT, ICON_HIT_COLD, ICON_HIT_FIRE, ICON_HIT_LIGHTING, ICON_HIT_POISON, ICON_HIT_DRAIN, ICON_DRAIN, ICON_STRESSED, LABEL_CRITICAL_MISS, ICON_READY, ICON_GEAR_CHANGE, LABEL_SKIP, LABEL_WAIT, ICON_STRESSED_SM, ICON_HIT_ACID, ICON_ACID, LABEL_MISSED, CELL_CENTER } from '../../../constants/Components';
+import { HEALTH_BAR, ICON, ICON_BLEEDING, ICON_CURRENT, ICON_EFFECT, ICON_EXPERIENCE, ICON_FIRE, ICON_HIT, ICON_LIGHTING, ICON_MISSED, ICON_POISON, ICON_COLD, ICON_STUNNED, LABEL_ACTION_POINTS, LABEL_EXP, LABEL_HIT_HP, LABEL_TURN_ORDER, MANA_BAR, STAMINA_BAR, ICON_HEALTH, ICON_STAMINA, ICON_MANA, ICON_TARGET, LABEL_HIT_CHANCE, ICON_UNREACHABLE, ICON_FOOD, ICON_NO_STAMINA, LABEL_CRITICAL_HIT, ICON_HIT_COLD, ICON_HIT_FIRE, ICON_HIT_LIGHTING, ICON_HIT_POISON, ICON_HIT_DRAIN, ICON_DRAIN, ICON_STRESSED, LABEL_CRITICAL_MISS, ICON_READY, ICON_GEAR_CHANGE, LABEL_SKIP, LABEL_WAIT, ICON_STRESSED_SM, ICON_HIT_ACID, ICON_ACID, LABEL_MISSED, CELL_CENTER, ICON_FOOTSTEPS } from '../../../constants/Components';
 import { SPOT_CELL_DESIGN, SPOT_CELL_QEUE_DESIGN } from '../../../constants/Resources';
 import { ActionRange, ActionResult, Ammunition, Cell, Damage, DamageImpact, GamePhase, GameUnit, GameUnitFaction, Item, ItemType, Magic, Position, Provision, UnitBaseAttributes, UnitModificationImpact, Weapon } from '../../../domain/domain';
 import ActionService from '../../../service/ActionService';
@@ -77,6 +77,8 @@ export default class SpotCell extends Component {
     protected readonly _labelMissed: Container;
     @component(ICON_TARGET)
     protected readonly _iconTarget: Container;
+    @component(ICON_FOOTSTEPS)
+    protected readonly _iconFootsteps: Container;
     @component(ICON_UNREACHABLE)
     protected readonly _iconUnreachable: Container;
     @component(ICON_EXPERIENCE)
@@ -200,6 +202,7 @@ export default class SpotCell extends Component {
         if (this._icon.enabled) {
             this._descriptionPopup.data = { hint: 'Click to move here' };
             this._descriptionPopup.show({ stickTo: this.getBoundingRect(), timeoutMs: 500 });
+            this._iconFootsteps.show();
             return;
         }
     }
@@ -307,6 +310,7 @@ export default class SpotCell extends Component {
     protected onLeave(): void {
         this._hover = false;
         this._descriptionPopup.hide();
+        this._iconFootsteps.hide();
         this.hideActionChance();
         const chosenItem = this.unitItems.chosenItem;
         if (!chosenItem) return;
@@ -393,6 +397,7 @@ export default class SpotCell extends Component {
         this._iconDrain.hide();
         this._iconStressedSm.hide();
         this._iconTarget.hide();
+        this._iconFootsteps.hide();
         this._iconUnreachable.hide();
         this._iconExperience.hide();
         this.hitChanceLabel.hide();
@@ -512,6 +517,9 @@ export default class SpotCell extends Component {
         this.icon = cell.code;
         this.backgroundIcon = tile;
         if (cell.factions.includes(GameUnitFaction.PARTY) && isActive) {
+            if (this._hover && isActive) {
+                this._iconFootsteps.show();
+            }
             this._icon.enable();
         } else {
             this._icon.disable();
@@ -604,11 +612,11 @@ export default class SpotCell extends Component {
     }
 
     public updateWithCorpse(corpse: GameUnit): void {
+        const footstepsWereShown = this._iconFootsteps.visible;
         this.hideAll();
         this._icon.icon = 'tomb';
-        if (this._hover) {
-            this.onLeave();
-        }
+        this._descriptionPopup.hide();
+        footstepsWereShown && this._iconFootsteps.show();
     }
 
     public updateWithActionResult(result: ActionResult, targetUid: number, item?: Item, ammo?: Ammunition,): void {

@@ -190,6 +190,7 @@ export const ICON_HIT_ACID: string = 'icon_hit_acid';
 export const ICON_HIT_DRAIN: string = 'icon_hit_drain';
 export const ICON_MISSED: string = 'icon_missed';
 export const ICON_TARGET: string = 'icon_target';
+export const ICON_FOOTSTEPS: string = 'icon_footsteps';
 export const ICON_UNREACHABLE: string = 'icon_unreachable';
 export const ICON_EXPERIENCE: string = 'icon_experience';
 export const ICON_GEAR_CHANGE: string = 'icon_gear_change';
