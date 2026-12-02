@@ -615,7 +615,7 @@ export default class SpotCell extends Component {
         const footstepsWereShown = this._iconFootsteps.visible;
         this.hideAll();
         this._icon.icon = 'tomb';
-        this._descriptionPopup.hide();
+        this._hover && this._descriptionPopup.hide();
         footstepsWereShown && this._iconFootsteps.show();
     }
 
