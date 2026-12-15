@@ -91,7 +91,7 @@ export default class GameLogRenderer {
         const actionResult: ActionResult = action.result;
         if (action.action.action === ActionType.USE &&
             actionResult.result === ActionResultType.ACCOMPLISHED) {
-            if (!this._actionService.successfull(actionResult)) {
+            if (!this._actionService.successful(actionResult)) {
                 result.result.result = 'no success!';
             } else if (!this._actionService.hasAnyEffect(actionResult)) {
                 result.result.result = 'no effect!';
@@ -246,7 +246,7 @@ export default class GameLogRenderer {
                     return `<span class="red-text darken-3" style="padding: 0;">Not allowed</span>`;
                 case ActionResultType.NOT_EMPTY:
                     return `<span class="red-text darken-3" style="padding: 0;">Not empty</span>`;
-                case ActionResultType.NOT_EUIPPED:
+                case ActionResultType.NOT_EQUIPPED:
                     return `<span class="red-text darken-3" style="padding: 0;">Not equipped</span>`;
                 case ActionResultType.NOT_REACHABLE:
                     return `<span class="red-text darken-3" style="padding: 0;">Can't reach</span>`;

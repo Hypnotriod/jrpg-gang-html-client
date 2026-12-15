@@ -1,7 +1,7 @@
 import { delay, inject, injectable, singleton } from 'tsyringe';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../service/ServerCommunicatorService';
 import Component from '../Component';
-import { QuestsActionData, QuestsStatusData, Response, ResponseStatus } from '../../dto/responces';
+import { QuestsActionData, QuestsStatusData, Response, ResponseStatus } from '../../dto/responses';
 import { component } from '../decorator/decorator';
 import { BUTTON_CONFIGURATOR, CHECKBOX_FILTER_AVAILABLE, QUESTS_LIST_CONTAINER } from '../../constants/Components';
 import Button from '../ui/button/Button';

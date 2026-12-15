@@ -68,7 +68,7 @@ export default class ItemIcon extends Component {
     public static createItemIcon(icon: string, parent: Component, containerId: string | undefined = undefined): ItemIcon | null {
         const resourceLoader: ResourceLoaderService = container.resolve(ResourceLoaderService);
         const iconComponent: ItemIcon = parent.create(containerId || parent.view, ItemIcon,
-            { design: resourceLoader.get(ITEM_ICON_DESIGN), classList: ['item-icon-warpper'] })!;
+            { design: resourceLoader.get(ITEM_ICON_DESIGN), classList: ['item-icon-wrapper'] })!;
         iconComponent.icon = icon;
         return iconComponent;
     }
@@ -76,7 +76,7 @@ export default class ItemIcon extends Component {
     public static createBigItemIcon(icon: string, parent: Component, containerId: string | undefined = undefined): ItemIcon | null {
         const resourceLoader: ResourceLoaderService = container.resolve(ResourceLoaderService);
         const iconComponent: ItemIcon = parent.create(containerId || parent.view, ItemIcon,
-            { design: resourceLoader.get(ITEM_ICON_DESIGN), classList: ['item-icon-warpper-big'] })!;
+            { design: resourceLoader.get(ITEM_ICON_DESIGN), classList: ['item-icon-wrapper-big'] })!;
         iconComponent.icon = icon;
         iconComponent._icon.view.classList.remove('selection-icon');
         iconComponent._icon.view.classList.add('selection-icon-big');
@@ -222,9 +222,9 @@ export default class ItemIcon extends Component {
         isBroken ? this.iconBroken?.show() : this.iconBroken?.hide();
         !isBroken && asEquipment.upgrades?.length ? this.iconUpgraded?.show() : this.iconUpgraded?.hide();
         isBroken && this.unselect();
-        const cantuse = !unit ? false : !state.checkRequirements(unit, asEquipment.requirements) || !state.checkUseCost(unit, data);
-        cantuse ? this.cantUse() : this.canUse();
-        if (!cantuse && asEquipment.equipped) {
+        const cantUse = !unit ? false : !state.checkRequirements(unit, asEquipment.requirements) || !state.checkUseCost(unit, data);
+        cantUse ? this.cantUse() : this.canUse();
+        if (!cantUse && asEquipment.equipped) {
             let slot = String(asEquipment.slot || 'ammo');
             if (asEquipment.slotsNumber > 1 && slot === String(EquipmentSlot.WEAPON)) {
                 slot = `${EquipmentSlot.WEAPON}-2`;

@@ -115,7 +115,7 @@ export default class GameUnitItems extends GameBase {
             if (!iconItem.usable) {
                 iconItem.hint = '!Can\'t Use';
             } else {
-                iconItem.hint = (data as Weapon).equipped ? 'Click to Unequip' : 'Click to Euip';
+                iconItem.hint = (data as Weapon).equipped ? 'Click to Unequip' : 'Click to Equip';
             }
             return;
         }
@@ -137,7 +137,7 @@ export default class GameUnitItems extends GameBase {
             target.data.type === ItemType.PROVISION ||
             target.data.type === ItemType.MAGIC
         ) {
-            const wansntChosen = !target.chosen && target.selected;
+            const wasNotSelected = !target.chosen && target.selected;
             this.unitItems.forEach(i => {
                 i.unchoose();
                 this.updateUnitItemHint(i, i.data);
@@ -145,7 +145,7 @@ export default class GameUnitItems extends GameBase {
             SoundService.play(SoundName.CLICK);
             target.choose(this.state);
             this.updateUnitItemHint(target, target.data);
-            if (wansntChosen) { return; }
+            if (wasNotSelected) { return; }
         }
         if (!this.canDoUnitConfiguration()) { return; }
         if (target.data.type === ItemType.NONE ||

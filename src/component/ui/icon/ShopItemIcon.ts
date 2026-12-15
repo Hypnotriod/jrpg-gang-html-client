@@ -20,7 +20,7 @@ export default class ShopItemIcon extends ItemIcon {
     public static createShopItemIcon(icon: string, parent: Component, containerId: string): ShopItemIcon | null {
         const resourceLoader: ResourceLoaderService = container.resolve(ResourceLoaderService);
         const iconComponent: ShopItemIcon = parent.create(containerId, ShopItemIcon,
-            { design: resourceLoader.get(SHOP_ITEM_ICON_DESIGN), classList: ['item-icon-warpper'] })!;
+            { design: resourceLoader.get(SHOP_ITEM_ICON_DESIGN), classList: ['item-icon-wrapper'] })!;
         iconComponent.icon = icon;
         return iconComponent;
     }

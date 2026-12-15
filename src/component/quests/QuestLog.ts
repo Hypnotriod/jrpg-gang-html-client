@@ -7,7 +7,7 @@ import GameStateService from '../../service/GameStateService';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../service/ServerCommunicatorService';
 import Component from '../Component';
 import { RequestType } from '../../dto/requests';
-import { QuestsStatusData, Response, ResponseStatus } from '../../dto/responces';
+import { QuestsStatusData, Response, ResponseStatus } from '../../dto/responses';
 import Container from '../ui/container/Container';
 import { component } from '../decorator/decorator';
 import Button from '../ui/button/Button';
@@ -34,11 +34,11 @@ export default class QuestLog extends Component implements ServerCommunicatorHan
         this.communicator.subscribe([
             RequestType.QUESTS_STATUS,
         ], this);
-        this.questsLogIcon.onClick = target => this.onquestLogiconClick();
+        this.questsLogIcon.onClick = target => this.onQuestLogIconClick();
         this.questsStatusLabel.hide();
     }
 
-    protected async onquestLogiconClick(): Promise<void> {
+    protected async onQuestLogIconClick(): Promise<void> {
         if (!this.questsStatusLabel.visible) {
             if (!this.questsStatus) {
                 this.communicator.sendMessage(RequestType.QUESTS_STATUS);

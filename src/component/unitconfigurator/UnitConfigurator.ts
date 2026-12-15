@@ -2,7 +2,7 @@ import { delay, inject, injectable, singleton } from 'tsyringe';
 import { BUTTON_AGILITY, BUTTON_ENDURANCE, BUTTON_HEALTH, BUTTON_INITIATIVE, BUTTON_INTELLIGENCE, BUTTON_JOBS, BUTTON_LEVEL_UP, BUTTON_LOBBY, BUTTON_LUCK, BUTTON_MANA, BUTTON_NEXT, BUTTON_PHYSIQUE, BUTTON_PREVIOUS, BUTTON_QUESTS, BUTTON_STAMINA, BUTTON_STRENGTH, BUTTON_TAB_SHOP_AMMUNITION, BUTTON_TAB_SHOP_ARMOR, BUTTON_TAB_SHOP_ITEMS, BUTTON_TAB_SHOP_MAGIC, BUTTON_TAB_SHOP_WEAPON, BUTTON_TRAINING, CHECKBOX_REPAIR, CHECKBOX_SELL, ITEM_DESCRIPTION_POPUP, LABEL_ACTION_POINTS, LABEL_AGILITY, LABEL_CLASS, LABEL_ENDURANCE, LABEL_HEALTH, LABEL_INITIATIVE, LABEL_INTELLIGENCE, LABEL_LUCK, LABEL_MANA, LABEL_PHYSIQUE, LABEL_STAMINA, LABEL_STRENGTH, SHOP_ITEMS_CONTAINER, UNIT_BOOTY, UNIT_ICON, UNIT_INFO, UNIT_ITEMS_CONTAINER, UNIT_PROGRESS, UNIT_RESISTANCE, CHECKBOX_UPGRADE, BUTTON_REPAIR_ALL, SHOP_ITEM_POPUP, UPGRADE_ITEM_POPUP, INSTRUCTIONS_POPUP, POPUP_SHADOW, NEW_QUESTS_ICON } from '../../constants/Components';
 import { ActionType, Ammunition, InventoryItem, ItemType, UnitAttributes, UnitBaseAttributes, UnitInventory, ActionProperty, UnitProgress, UnitResistance, UnitBooty, GameShopStatus, Equipment, ActionResultType, EquipmentSlot, GameUnit, Weapon, UnitQuestStatus } from '../../domain/domain';
 import { ActionRequestData, CreateRoomRequestData, RequestType, SwitchUnitRequestData } from '../../dto/requests';
-import { ActionResultData, KEY_ARE_INSTRUCTIONS_SHOWN, QuestsStatusData, Response, ResponseStatus, ShopStatusData, UserStateData } from '../../dto/responces';
+import { ActionResultData, KEY_ARE_INSTRUCTIONS_SHOWN, QuestsStatusData, Response, ResponseStatus, ShopStatusData, UserStateData } from '../../dto/responses';
 import GameStateService from '../../service/GameStateService';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../service/ServerCommunicatorService';
 import Component from '../Component';
@@ -500,7 +500,7 @@ export default class UnitConfigurator extends Component implements ServerCommuni
     protected updateUnitAttributes(): void {
         const hasBaseAttributes: boolean = Boolean(this.state.userState.unit.stats.progress.baseAttributesPoints);
         const hasAttributes: boolean = Boolean(this.state.userState.unit.stats.progress.attributesPoints);
-        const battr: UnitBaseAttributes = this.state.userState.unit.stats.baseAttributes;
+        const baseAttr: UnitBaseAttributes = this.state.userState.unit.stats.baseAttributes;
         const attr: UnitAttributes = this.state.userState.unit.stats.attributes;
 
         hasBaseAttributes ? this.btnHealth.show() : this.btnHealth.hide();
@@ -514,11 +514,11 @@ export default class UnitConfigurator extends Component implements ServerCommuni
         hasAttributes ? this.btnInitiative.show() : this.btnInitiative.hide();
         hasAttributes ? this.btnLuck.show() : this.btnLuck.hide();
 
-        this.labelHealth.htmlValue = this.keyValue('Health', battr.health ?? 0) + this.extraBaseAttribute('health');
-        this.labelStamina.htmlValue = this.keyValue('Stamina', battr.stamina ?? 0) + this.extraBaseAttribute('stamina');
-        this.labelMana.htmlValue = this.keyValue('Mana', battr.mana ?? 0) + this.extraBaseAttribute('mana');
+        this.labelHealth.htmlValue = this.keyValue('Health', baseAttr.health ?? 0) + this.extraBaseAttribute('health');
+        this.labelStamina.htmlValue = this.keyValue('Stamina', baseAttr.stamina ?? 0) + this.extraBaseAttribute('stamina');
+        this.labelMana.htmlValue = this.keyValue('Mana', baseAttr.mana ?? 0) + this.extraBaseAttribute('mana');
         this.labelActionPoints.htmlValue =
-            this.keyValue('Action Points', battr.actionPoints) +
+            this.keyValue('Action Points', baseAttr.actionPoints) +
             this.extraValue(
                 this.extraAttributeValue('actionPoints') +
                 Math.max(0, Math.floor((attr.initiative + this.extraAttributeValue('initiative')) / 10))
@@ -661,7 +661,7 @@ export default class UnitConfigurator extends Component implements ServerCommuni
             if (!iconItem.usable) {
                 iconItem.hint = '!Can\'t Use';
             } else {
-                iconItem.hint = (data as Weapon).equipped ? 'Click to Unequip' : 'Click to Euip';
+                iconItem.hint = (data as Weapon).equipped ? 'Click to Unequip' : 'Click to Equip';
             }
             return;
         }
@@ -691,7 +691,7 @@ export default class UnitConfigurator extends Component implements ServerCommuni
         } else if (this.checkboxRepair.checked) {
             this.repairItem(target);
         } else {
-            this.euipUneuipItem(target);
+            this.equipUnequipItem(target);
         }
     }
 
@@ -710,7 +710,7 @@ export default class UnitConfigurator extends Component implements ServerCommuni
         })
     }
 
-    protected euipUneuipItem(target: ItemIcon): void {
+    protected equipUnequipItem(target: ItemIcon): void {
         if (target.data.type === ItemType.NONE ||
             target.data.type === ItemType.DISPOSABLE ||
             target.data.type === ItemType.PROVISION ||

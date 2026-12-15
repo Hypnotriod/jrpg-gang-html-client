@@ -269,10 +269,10 @@ export default class GameBattlefield extends GameBase {
     }
 
     protected onSpotCellClick(target: SpotCell): void {
-        const unut = this.playersUnit();
-        if (!unut || unut.isDead) return;
+        const unit = this.playersUnit();
+        if (!unit || unit.isDead) return;
         if (this.state.gameState.nextPhase === GamePhase.PREPARE_UNIT) {
-            if (unut.position.x === target.unit?.position.x && unut.position.y === target.unit.position.y) return;
+            if (unit.position.x === target.unit?.position.x && unit.position.y === target.unit.position.y) return;
             this.placeUnit({ x: target.x, y: target.y });
         } else if (this.canUseItem() && target.unit) {
             this.useItem(target.unit.uid!);

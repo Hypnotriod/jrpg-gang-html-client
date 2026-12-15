@@ -6,7 +6,7 @@ import Login from '../component/login/Login';
 import Quests from '../component/quests/Quests';
 import UnitConfigurator from '../component/unitconfigurator/UnitConfigurator';
 import { RequestType } from '../dto/requests';
-import { Response, ResponseStatus, UserStateData, UserStatus } from '../dto/responces';
+import { Response, ResponseStatus, UserStateData, UserStatus } from '../dto/responses';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from './ServerCommunicatorService';
 
 @singleton()

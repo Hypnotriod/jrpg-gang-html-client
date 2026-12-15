@@ -1,6 +1,6 @@
 import { injectable } from 'tsyringe';
 import { ACHIEVEMENT_POPUP, AUTH_CONTAINER, GAME_CONTAINER, JOBS_CONTAINER, LOBBY_CONTAINER, LOGIN_CONTAINER, QUESTS_CONTAINER, UNIT_CONFIGURATOR_CONTAINER, BUTTON_FULLSCREEN, RULES_POPUP, TIPS_POPUP, BUTTON_RULES, LABEL_USER_NUMBER, RULES_POPUP_SHADOW, TIPS_POPUP_SHADOW, SETTINGS_POPUP_SHADOW, SETTINGS_POPUP, CUSTOMIZATION_POPUP, SETTINGS_ICON, SCALE_CONTAINER, QUEST_LOG } from '../../constants/Components';
-import { AUTH_DESIGN, AUTH_STYLE, DUNGEON_DESIGN, GAME_DESIGN, GAME_STYLE, ITEM_ICON_DESIGN, JOBS_DESIGN, JOBS_STYLE, JOB_DESIGN, LOBBY_DESIGN, LOBBY_STYLE, LOGIN_DESIGN, LOGIN_STYLE, MERCENARY_DESIGN, QUESTS_DESIGN, QUESTS_STYLE, QUEST_DESIGN, ROOM_DESIGN, SHOP_ITEM_ICON_DESIGN, SPOT_CELL_DESIGN, SPOT_CELL_QEUE_DESIGN as SPOT_CELL_QUEUE_DESIGN, UNIT_CONFIGURATOR_DESIGN, UNIT_CONFIGURATOR_STYLE, UPGRADE_DESIGN } from '../../constants/Resources';
+import { AUTH_DESIGN, AUTH_STYLE, DUNGEON_DESIGN, GAME_DESIGN, GAME_STYLE, ITEM_ICON_DESIGN, JOBS_DESIGN, JOBS_STYLE, JOB_DESIGN, LOBBY_DESIGN, LOBBY_STYLE, LOGIN_DESIGN, LOGIN_STYLE, MERCENARY_DESIGN, QUESTS_DESIGN, QUESTS_STYLE, QUEST_DESIGN, ROOM_DESIGN, SHOP_ITEM_ICON_DESIGN, SPOT_CELL_DESIGN, SPOT_CELL_QUEUE_DESIGN as SPOT_CELL_QUEUE_DESIGN, UNIT_CONFIGURATOR_DESIGN, UNIT_CONFIGURATOR_STYLE, UPGRADE_DESIGN } from '../../constants/Resources';
 import ResourceLoaderService, { RESOURCE_DESIGN } from '../../service/ResourceLoaderService';
 import SceneSwitcherService from '../../service/SceneSwitcherService';
 import Component from '../Component';
@@ -13,7 +13,7 @@ import UnitConfigurator from '../unitconfigurator/UnitConfigurator';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../service/ServerCommunicatorService';
 import { RequestType } from '../../dto/requests';
 import GameStateService from '../../service/GameStateService';
-import { Response, ResponseStatus, ServerStatusData } from '../../dto/responces';
+import { Response, ResponseStatus, ServerStatusData } from '../../dto/responses';
 import { SoundService } from '../../service/SoundService';
 import Quests from '../quests/Quests';
 import { component } from '../decorator/decorator';

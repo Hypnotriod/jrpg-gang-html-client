@@ -26,7 +26,7 @@ export enum GameTipKey {
     NO_STAMINA = 'tip_no_stamina',
     ARMOR_PROTECTION = 'tip_armor_protection',
     STUNNED = 'tip_stunned',
-    BLEADING = 'tip_bleading',
+    BLEEDING = 'tip_bleeding',
     POISONED = 'tip_poisoned',
     STRESSED = 'tip_stressed',
     DEFEATED = 'tip_defeated',
@@ -187,7 +187,7 @@ export const GAME_TIPS: { [key in GameTipKey]?: string } = {
         Your character is stressed. Bad things can happen.<br>
        <img src="./assets/icons/stress-potion-01.png" style="vertical-align: middle; padding-bottom: 4px; width: 32px; margin: 4px;">
         You can use a calming brew to reduce your stress.`,
-    [GameTipKey.BLEADING]: `
+    [GameTipKey.BLEEDING]: `
         <img src="./assets/icons/blood-drop.png" style="vertical-align: middle; padding-bottom: 4px; width: 16px; margin: 4px; margin-left: 8px;">
         Your character is bleeding.<br>
        <img src="./assets/icons/bandage-01.png" style="vertical-align: middle; padding-bottom: 4px; width: 32px; margin: 4px;">

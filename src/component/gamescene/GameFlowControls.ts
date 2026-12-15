@@ -79,7 +79,7 @@ export default class GameFlowControls extends GameBase {
     @component(MANA_BAR)
     private readonly manaBar: Container;
 
-    private onRetreateCallback?: () => void;
+    private onRetreatCallback?: () => void;
     private onLeaveCallback?: () => void;
 
     private nextPhaseTimeoutId: number;
@@ -87,8 +87,8 @@ export default class GameFlowControls extends GameBase {
     private autoNextPhase: GamePhase = GamePhase.SCENARIO_COMPLETE;
     private autoNextPhaseInProgress: boolean = false;
 
-    public set onRetreate(value: (() => void)) {
-        this.onRetreateCallback = value;
+    public set onRetreat(value: (() => void)) {
+        this.onRetreatCallback = value;
     }
 
     public set onLeave(value: (() => void)) {
@@ -128,7 +128,7 @@ export default class GameFlowControls extends GameBase {
         this.blinkLabelRed(this.labelHealth);
     }
 
-    public async highlightNoActionpoints(): Promise<void> {
+    public async highlightNoActionPoints(): Promise<void> {
         this.blinkLabelRed(this.labelActionPoints);
     }
 
@@ -144,8 +144,8 @@ export default class GameFlowControls extends GameBase {
     public update(): void {
         this.dungeonNameLabel.value = this.state.gameState.spot.name;
         this.dungeonStateLabel.value = `Dungeon Level: ${this.state.gameState.state.spotNumber} / ${this.state.gameState.state.spotsTotal}`;
-        this.updatenextPhaseLabel();
-        this.updateusersInGame();
+        this.updateNextPhaseLabel();
+        this.updateUsersInGame();
         const unit = this.playersUnit();
         if (unit) {
             const healthTotal = this.actionService.baseAttributeTotalValue(unit, 'health').reduce((acc, v) => acc + v, 0);
@@ -221,7 +221,7 @@ export default class GameFlowControls extends GameBase {
         }
     }
 
-    protected updateusersInGame(): void {
+    protected updateUsersInGame(): void {
         this.usersInGameLabel.htmlValue =
             this.state.gameState.players.map(p => {
                 const unit = this.findUnitByUid(p.unitUid!);
@@ -234,7 +234,7 @@ export default class GameFlowControls extends GameBase {
             }).join(', ');
     }
 
-    protected updatenextPhaseLabel(fromTickInterval: boolean = false): void {
+    protected updateNextPhaseLabel(fromTickInterval: boolean = false): void {
         const gamePhase: string = this.state.gameState.nextPhase;
         switch (gamePhase) {
             case GamePhase.PREPARE_UNIT:
@@ -242,7 +242,7 @@ export default class GameFlowControls extends GameBase {
             case GamePhase.SPOT_COMPLETE:
                 let timeout = this.state.gameState.phaseTimeout;
                 if (timeout === undefined) {
-                    this.resetnextPhaseTicker();
+                    this.resetNextPhaseTicker();
                     this.gameStatusLabel.value = `${this.nextPhaseDescription()}`;
                     return;
                 }
@@ -256,12 +256,12 @@ export default class GameFlowControls extends GameBase {
                     this.state.gameState.phaseTimeout--;
                     if (this.nextPhaseTickerId === -1) {
                         clearTimeout(this.nextPhaseTickerId);
-                        this.nextPhaseTickerId = window.setInterval(() => this.updatenextPhaseLabel(true), 1000);
+                        this.nextPhaseTickerId = window.setInterval(() => this.updateNextPhaseLabel(true), 1000);
                     }
                 }
                 break;
             default:
-                this.resetnextPhaseTicker();
+                this.resetNextPhaseTicker();
                 this.gameStatusLabel.value = `${this.nextPhaseDescription()}`;
                 break;
         }
@@ -303,7 +303,7 @@ export default class GameFlowControls extends GameBase {
         show && battleComplete ? this.nextBattleButton.show() : this.nextBattleButton.hide();
     }
 
-    public resetnextPhaseTicker(): void {
+    public resetNextPhaseTicker(): void {
         clearTimeout(this.nextPhaseTickerId);
         this.nextPhaseTickerId = -1;
         SoundService.stop(SoundName.CLOCK_TICK);
@@ -368,7 +368,7 @@ export default class GameFlowControls extends GameBase {
     }
 
     protected onRetreatGameClick(): void {
-        this.onRetreateCallback?.();
+        this.onRetreatCallback?.();
     }
 
     protected onLeaveGameClick(): void {

@@ -3,7 +3,7 @@ import { BUTTON_CONFIGURATOR, DUNGEONS_CONTAINER, ITEM_DESCRIPTION_POPUP, LABEL_
 import { BASE_UNIT_DESCRIPTIONS, SCENARIO_IDS } from '../../constants/Configuration';
 import { ChatMessage, ChatState, RoomInfo, UnitBooty } from '../../domain/domain';
 import { ChatMessageRequestData, RequestType } from '../../dto/requests';
-import { ChatMessageData, ChatParticipantData, ChatStateData, LobbyStatusData, MercenariesStatusData, Response, ResponseStatus, RoomStatusData, UserStateData } from '../../dto/responces';
+import { ChatMessageData, ChatParticipantData, ChatStateData, LobbyStatusData, MercenariesStatusData, Response, ResponseStatus, RoomStatusData, UserStateData } from '../../dto/responses';
 import GameStateService from '../../service/GameStateService';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../service/ServerCommunicatorService';
 import { MusicName, SoundName, SoundService } from '../../service/SoundService';
@@ -151,7 +151,7 @@ export default class Lobby extends Component implements ServerCommunicatorHandle
                 break;
             case RequestType.LOBBY_CHAT_PARTICIPANT:
                 const { playerId, participant } = (response.data as ChatParticipantData);
-                this.lobbyChat.handleChatparticipant(playerId, participant);
+                this.lobbyChat.handleChatParticipant(playerId, participant);
                 this.updateUsersInfo();
                 break;
         }

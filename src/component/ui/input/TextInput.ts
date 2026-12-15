@@ -60,7 +60,7 @@ export default class TextInput extends Component {
         this.onInputCallback = callback;
     }
 
-    public makeInalid(): void {
+    public makeInvalid(): void {
         this.view.classList.add('invalid');
     }
 
@@ -74,7 +74,7 @@ export default class TextInput extends Component {
         if (this._isValid) {
             this.makeValid();
         } else {
-            this.makeInalid();
+            this.makeInvalid();
         }
         return this._isValid;
     }

@@ -2,7 +2,7 @@ import { delay, inject, injectable, singleton } from 'tsyringe';
 import { BUTTON_CONFIGURATOR, CHECKBOX_FILTER_AVAILABLE, JOBS_LIST_CONTAINER } from '../../constants/Components';
 import { EmploymentStatus, PlayerJob } from '../../domain/domain';
 import { RequestType } from '../../dto/requests';
-import { JobStatusData, Response } from '../../dto/responces';
+import { JobStatusData, Response } from '../../dto/responses';
 import GameStateService from '../../service/GameStateService';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../service/ServerCommunicatorService';
 import Component from '../Component';

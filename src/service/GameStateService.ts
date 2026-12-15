@@ -1,6 +1,6 @@
 import { singleton } from 'tsyringe';
 import { Equipment, GameEvent, GameScenarioConfig, GameShopStatus, GameUnit, InventoryItem, PlayerInfo, RoomInfo, UnitAchievements, UnitBooty, UnitQuests, UnitRequirements, Weapon } from '../domain/domain';
-import { MercenariesStatusData, UserStateData } from '../dto/responces';
+import { MercenariesStatusData, UserStateData } from '../dto/responses';
 
 @singleton()
 export default class GameStateService {

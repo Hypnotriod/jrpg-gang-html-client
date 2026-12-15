@@ -33,7 +33,7 @@ export enum SoundName {
     BROOM = 'broom',
     WASHING = 'washing',
     BOOK = 'book',
-    CHINKEN_HUNTING = 'chinken_hunting',
+    CHICKEN_HUNTING = 'chicken_hunting',
     PROSPECTING = 'prospecting',
     ARM_WRESTLING = 'arm_wrestling',
     DICE_ROLLING = 'dice_rolling',
@@ -47,17 +47,17 @@ export enum SoundName {
     PAGE_TURN = 'page_turn',
     WOODS_WALK = 'woods_walk',
     COINS_IN_A_CAN = 'coins_in_a_can',
-    LAUNDRY_HANDWASH = 'laundry_handwash',
+    LAUNDRY_HAND_WASH = 'laundry_hand_wash',
 }
 
 export const JOB_SOUND: { [key: string]: SoundName } = {
     'job-begging-01': SoundName.COINS_IN_A_CAN,
     'job-clean-01': SoundName.BROOM,
     'job-clean-02': SoundName.WASHING,
-    'job-laundry-01': SoundName.LAUNDRY_HANDWASH,
+    'job-laundry-01': SoundName.LAUNDRY_HAND_WASH,
     'job-gather-herbs-01': SoundName.WOODS_WALK,
     'job-library-01': SoundName.BOOK,
-    'job-chicken-chase-01': SoundName.CHINKEN_HUNTING,
+    'job-chicken-chase-01': SoundName.CHICKEN_HUNTING,
     'job-mining-01': SoundName.PROSPECTING,
     'job-arm-wrestling-01': SoundName.ARM_WRESTLING,
     'job-dice-rolling-01': SoundName.DICE_ROLLING,
@@ -127,7 +127,7 @@ export class SoundService {
         SoundService.sounds[SoundName.BROOM] = new Howl({ src: ['assets/sounds/broom.mp3'] });
         SoundService.sounds[SoundName.WASHING] = new Howl({ src: ['assets/sounds/washing.mp3'] });
         SoundService.sounds[SoundName.BOOK] = new Howl({ src: ['assets/sounds/book.mp3'] });
-        SoundService.sounds[SoundName.CHINKEN_HUNTING] = new Howl({ src: ['assets/sounds/chinken_hunting.mp3'] });
+        SoundService.sounds[SoundName.CHICKEN_HUNTING] = new Howl({ src: ['assets/sounds/chicken_hunting.mp3'] });
         SoundService.sounds[SoundName.PROSPECTING] = new Howl({ src: ['assets/sounds/prospecting.mp3'] });
         SoundService.sounds[SoundName.ARM_WRESTLING] = new Howl({ src: ['assets/sounds/arm_wrestling.mp3'] });
         SoundService.sounds[SoundName.DICE_ROLLING] = new Howl({ src: ['assets/sounds/dice_rolling.mp3'] });
@@ -141,7 +141,7 @@ export class SoundService {
         SoundService.sounds[SoundName.PAGE_TURN] = new Howl({ src: ['assets/sounds/page_turn.mp3'] });
         SoundService.sounds[SoundName.WOODS_WALK] = new Howl({ src: ['assets/sounds/woods_walk.mp3'] });
         SoundService.sounds[SoundName.COINS_IN_A_CAN] = new Howl({ src: ['assets/sounds/coins_in_a_can.mp3'] });
-        SoundService.sounds[SoundName.LAUNDRY_HANDWASH] = new Howl({ src: ['assets/sounds/laundry_handwash.mp3'] });
+        SoundService.sounds[SoundName.LAUNDRY_HAND_WASH] = new Howl({ src: ['assets/sounds/laundry_hand_wash.mp3'] });
         SoundService.sounds[MusicName.DRONE_MAIN] = new Howl({ src: ['assets/sounds/drone_main.mp3'] });
         SoundService.sounds[MusicName.DRONE_CAVE] = new Howl({ src: ['assets/sounds/drone_cave.mp3'] });
     }

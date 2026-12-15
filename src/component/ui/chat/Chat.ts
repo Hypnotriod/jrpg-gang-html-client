@@ -63,7 +63,7 @@ export class Chat extends Component {
         this._sendMessage = sendMessage;
     }
 
-    public handleChatparticipant(playerId: string, participant: ChatParticipant): void {
+    public handleChatParticipant(playerId: string, participant: ChatParticipant): void {
         if (!this._chatState) return;
         this._chatState.participants[playerId] = participant;
     }
@@ -81,13 +81,13 @@ export class Chat extends Component {
         }
         const nickname = this._chatState.participants[message.from].nickname;
         const date = new Date(message.timestamp);
-        const currentuser = message.from == this.state.userState.playerInfo.playerId;
-        const colorClass = currentuser ? 'light-green lighten-1' : 'light-blue lighten-1';
+        const currentUser = message.from == this.state.userState.playerInfo.playerId;
+        const colorClass = currentUser ? 'light-green lighten-1' : 'light-blue lighten-1';
         const muted = Chat.mutedUsers.length && Chat.mutedUsers.includes(nickname);
         this.chatMessages.value +=
             `<span class="${colorClass} black-text" style="font-size: 13px;">${nickname}</span>
             <span class="grey-text" style="font-size: 11px;">${date.toLocaleTimeString()}</span>` +
-            (currentuser ? '' : `<img src="./assets/icons/${muted ? 'no-sound' : 'sound'}.png" style="height: 11px; vertical-align: middle; cursor: pointer;" onclick="window.muteChatUser('${nickname}')" alt="mute"/>`) +
+            (currentUser ? '' : `<img src="./assets/icons/${muted ? 'no-sound' : 'sound'}.png" style="height: 11px; vertical-align: middle; cursor: pointer;" onclick="window.muteChatUser('${nickname}')" alt="mute"/>`) +
             `<br>` +
             (muted ?
                 `<span class="grey-text" style="font-size: 13px;">muted</span><br>` :

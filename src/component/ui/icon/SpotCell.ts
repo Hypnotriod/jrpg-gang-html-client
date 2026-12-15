@@ -1,6 +1,6 @@
 import { container, injectable } from 'tsyringe';
 import { HEALTH_BAR, ICON, ICON_BLEEDING, ICON_CURRENT, ICON_EFFECT, ICON_EXPERIENCE, ICON_FIRE, ICON_HIT, ICON_LIGHTING, ICON_MISSED, ICON_POISON, ICON_COLD, ICON_STUNNED, LABEL_ACTION_POINTS, LABEL_EXP, LABEL_HIT_HP, LABEL_TURN_ORDER, MANA_BAR, STAMINA_BAR, ICON_HEALTH, ICON_STAMINA, ICON_MANA, ICON_TARGET, LABEL_HIT_CHANCE, ICON_UNREACHABLE, ICON_FOOD, ICON_NO_STAMINA, LABEL_CRITICAL_HIT, ICON_HIT_COLD, ICON_HIT_FIRE, ICON_HIT_LIGHTING, ICON_HIT_POISON, ICON_HIT_DRAIN, ICON_DRAIN, ICON_STRESSED, LABEL_CRITICAL_MISS, ICON_READY, ICON_GEAR_CHANGE, LABEL_SKIP, LABEL_WAIT, ICON_STRESSED_SM, ICON_HIT_ACID, ICON_ACID, LABEL_MISSED, CELL_CENTER, ICON_FOOTSTEPS } from '../../../constants/Components';
-import { SPOT_CELL_DESIGN, SPOT_CELL_QEUE_DESIGN } from '../../../constants/Resources';
+import { SPOT_CELL_DESIGN, SPOT_CELL_QUEUE_DESIGN } from '../../../constants/Resources';
 import { ActionRange, ActionResult, Ammunition, Cell, Damage, DamageImpact, GamePhase, GameUnit, GameUnitFaction, Item, ItemType, Magic, Position, Provision, UnitBaseAttributes, UnitModificationImpact, Weapon } from '../../../domain/domain';
 import ActionService from '../../../service/ActionService';
 import ResourceLoaderService from '../../../service/ResourceLoaderService';
@@ -368,14 +368,14 @@ export default class SpotCell extends Component {
     public static createSpotCell(parent: Component, containerOrContainerId: HTMLElement | string): SpotCell | null {
         const resourceLoader: ResourceLoaderService = container.resolve(ResourceLoaderService);
         const iconComponent: SpotCell = parent.create(containerOrContainerId, SpotCell,
-            { design: resourceLoader.get(SPOT_CELL_DESIGN), classList: ['item-icon-warpper-big'] })!;
+            { design: resourceLoader.get(SPOT_CELL_DESIGN), classList: ['item-icon-wrapper-big'] })!;
         return iconComponent;
     }
 
     public static createQueueSpotCell(parent: Component, containerOrContainerId: HTMLElement | string): SpotCell | null {
         const resourceLoader: ResourceLoaderService = container.resolve(ResourceLoaderService);
         const iconComponent: SpotCell = parent.create(containerOrContainerId, SpotCell,
-            { design: resourceLoader.get(SPOT_CELL_QEUE_DESIGN), classList: ['item-icon-warpper-small'] })!;
+            { design: resourceLoader.get(SPOT_CELL_QUEUE_DESIGN), classList: ['item-icon-wrapper-small'] })!;
         iconComponent.barWidth = 46;
         return iconComponent;
     }
@@ -726,10 +726,10 @@ export default class SpotCell extends Component {
         this.actionResultTimeoutId = window.setTimeout(() => (this.icon = icon), 800);
     }
 
-    private onActionResultIcon(timeoutms: number = 1100): void {
+    private onActionResultIcon(timeoutMs: number = 1100): void {
         this.hideActionResultIcons();
         clearInterval(this.actionResultTimeoutId);
-        this.actionResultTimeoutId = window.setTimeout(() => this.hideActionResultIcons(), timeoutms);
+        this.actionResultTimeoutId = window.setTimeout(() => this.hideActionResultIcons(), timeoutMs);
     }
 
     public updateWithExperience(experience: number): void {

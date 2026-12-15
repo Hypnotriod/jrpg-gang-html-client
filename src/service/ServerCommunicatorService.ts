@@ -1,7 +1,7 @@
 import { injectable, singleton } from 'tsyringe';
 import AppConfig from '../application/AppConfig';
 import { Request, RequestData, RequestType } from '../dto/requests';
-import { Response, ResponseStatus } from '../dto/responces';
+import { Response, ResponseStatus } from '../dto/responses';
 
 export interface ServerCommunicatorHandler {
     handleServerResponse(response: Response): void;
@@ -22,11 +22,11 @@ export default class ServerCommunicatorService {
 
     public get ping(): number {
         const samples: number[] = [...this.pingSamples].sort();
-        const quaterLength: number = Math.floor(samples.length / 4);
+        const quarterLength: number = Math.floor(samples.length / 4);
         const halfLength: number = Math.floor(samples.length / 2);
 
         let result: number = 0;
-        for (let n = quaterLength; n < halfLength + quaterLength; n++) {
+        for (let n = quarterLength; n < halfLength + quarterLength; n++) {
             result += samples[n];
         }
         return Math.round(result / halfLength);

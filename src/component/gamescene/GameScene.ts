@@ -2,7 +2,7 @@ import { injectable, singleton } from 'tsyringe';
 import { BATTLEFIELD_CONTAINER, GAME_FLOW_CONTROLS_CONTAINER as FLOW_CONTROLS_CONTAINER, GAME_LOG, ITEM_DESCRIPTION_POPUP, LABEL_LOOT_COINS, LABEL_LOOT_RUBIES, UNITS_QUEUE_CONTAINER, UNIT_ITEMS_CONTAINER, DUNGEON_LOOT_POPUP, LEAVE_DUNGEON_POPUP, POPUP_SHADOW, LABEL_GAME_PHASE_INFO, GAME_CHAT } from '../../constants/Components';
 import { ActionResultType, ActionType, ChatMessage, ChatState, GameEvent, GamePhase, GameUnitFaction, ItemType, Position, Weapon } from '../../domain/domain';
 import { ChatMessageRequestData, RequestType } from '../../dto/requests';
-import { ChatMessageData, ChatStateData, GameActionData, GameNextPhaseData, GameStateData, PlayerInfoData, Response, ResponseStatus, UserStateData, UserStatus } from '../../dto/responces';
+import { ChatMessageData, ChatStateData, GameActionData, GameNextPhaseData, GameStateData, PlayerInfoData, Response, ResponseStatus, UserStateData, UserStatus } from '../../dto/responses';
 import ActionService from '../../service/ActionService';
 import GameStateService from '../../service/GameStateService';
 import ServerCommunicatorService, { ServerCommunicatorHandler } from '../../service/ServerCommunicatorService';
@@ -94,7 +94,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
         this.gameLog.autoScroll = true;
         this.leaveDungeonPopup.shadow = this.popupShadow;
         this.flowControls.onLeave = () => this.onLeaveGame();
-        this.flowControls.onRetreate = () => this.onRetreatGame();
+        this.flowControls.onRetreat = () => this.onRetreatGame();
         this.initChat();
     }
 
@@ -227,7 +227,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
         this.gameLog.value = '';
         this.dungeonLootPopup.hide();
         this.leaveDungeonPopup.hide();
-        this.flowControls.resetnextPhaseTicker();
+        this.flowControls.resetNextPhaseTicker();
     }
 
     protected handleGameState(): void {
@@ -323,7 +323,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
                 this.tips.showTip(GameTipKey.LOW_MANA);
             }
             if (playersUnit.damage?.some(d => d.bleeding)) {
-                this.tips.showTip(GameTipKey.BLEADING);
+                this.tips.showTip(GameTipKey.BLEEDING);
             }
             if (playersUnit.damage?.some(d => d.poison)) {
                 this.tips.showTip(GameTipKey.POISONED);
@@ -412,7 +412,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
         if (actionResult === ActionResultType.CANT_USE ||
             actionResult === ActionResultType.IS_BROKEN ||
             actionResult === ActionResultType.NOT_ALLOWED ||
-            actionResult === ActionResultType.NOT_EUIPPED ||
+            actionResult === ActionResultType.NOT_EQUIPPED ||
             actionResult === ActionResultType.NOT_REACHABLE ||
             actionResult === ActionResultType.NO_AMMUNITION ||
             actionResult === ActionResultType.NOT_EMPTY ||
@@ -423,7 +423,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
             SoundService.play(SoundName.DENIED);
             if ([ActionResultType.CANT_USE,
             ActionResultType.NOT_ALLOWED,
-            ActionResultType.NOT_EUIPPED,
+            ActionResultType.NOT_EQUIPPED,
             ActionResultType.NOT_REACHABLE,
             ActionResultType.NO_AMMUNITION].includes(actionResult)) {
                 const item = this.unitItems.getChosenItem();
@@ -432,7 +432,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
                 if (actionResult !== ActionResultType.CANT_USE) return;
                 const unit = this.playersUnit();
                 unit.state.actionPoints < ((item.data as Weapon).useCost?.actionPoints ?? 0) &&
-                    this.flowControls.highlightNoActionpoints();
+                    this.flowControls.highlightNoActionPoints();
                 unit.state.stamina < ((item.data as Weapon).useCost?.stamina ?? 0) &&
                     this.flowControls.highlightNoStamina();
                 unit.state.mana < ((item.data as Weapon).useCost?.mana ?? 0) &&

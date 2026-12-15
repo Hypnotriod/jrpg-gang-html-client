@@ -12,7 +12,7 @@ export default class ActionService {
     public readonly MAX_CHANCE = 95;
     public readonly MIN_CHANCE = 1;
 
-    public successfull(result: ActionResult): boolean {
+    public successful(result: ActionResult): boolean {
         return !!result.instantDamage ||
             !!result.instantRecovery ||
             !!result.temporalDamage ||

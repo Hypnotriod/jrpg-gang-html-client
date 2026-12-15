@@ -450,7 +450,7 @@ export enum ActionResultType {
     NOT_ALLOWED = 'notAllowed',
     NOT_FOUND = 'notFound',
     NOT_EMPTY = 'notEmpty',
-    NOT_EUIPPED = 'notEquipped',
+    NOT_EQUIPPED = 'notEquipped',
     NOT_REACHABLE = 'notReachable',
     CANT_USE = 'cantUse',
     OUT_OF_BOUNDS = 'outOfBounds',
