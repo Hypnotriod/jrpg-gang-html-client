@@ -180,17 +180,17 @@ body {
     background-color: rgb(119, 71, 154);
 }
 
-.item-icon-warpper-big {
+.item-icon-wrapper-big {
     text-align: center;
     width: 92px;
 }
 
-.item-icon-warpper {
+.item-icon-wrapper {
     text-align: center;
     width: 80px;
 }
 
-.item-icon-warpper-small {
+.item-icon-wrapper-small {
     text-align: center;
     width: 60px;
 }
