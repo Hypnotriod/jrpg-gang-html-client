@@ -390,7 +390,7 @@ export default class UnitConfigurator extends Component implements ServerCommuni
 
     protected updateShopInventoryIcons(inventory: UnitInventory): void {
         const filter = (type: string, arr?: any[]) => !this.shopFilter.length || this.shopFilter.includes(type) ? (arr ?? []) : [];
-        const inventoryItems: InventoryItem[] = [
+        let inventoryItems: InventoryItem[] = [
             ...filter('weapon', inventory.weapon),
             ...filter('ammunition', inventory.ammunition),
             ...filter('magic', inventory.magic?.filter(magic =>
@@ -399,6 +399,12 @@ export default class UnitConfigurator extends Component implements ServerCommuni
             ...filter('disposable', inventory.disposable),
             ...filter('provision', inventory.provision),
         ];
+        if (this.shopFilter.includes('disposable')) {
+            inventoryItems = inventoryItems.filter(i => i.code.split('-')[0] !== 'scroll');
+        }
+        if (this.shopFilter.includes('magic')) {
+            inventoryItems.push(...(inventory.disposable?.filter(i => i.code.split('-')[0] === 'scroll') ?? []));
+        }
         inventoryItems.forEach(v => this.updateShopItem(v));
         this.shopItems.forEach((icon, uid) => {
             if (!inventoryItems.find(i => i.uid === uid)) {
