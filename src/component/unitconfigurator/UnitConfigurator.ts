@@ -327,6 +327,7 @@ export default class UnitConfigurator extends Component implements ServerCommuni
             case RequestType.SHOP_ACTION:
             case RequestType.CONFIGURATION_ACTION:
                 this.manageRequestedActionSound(response);
+                this.manageRequestedActionTips(response);
                 break;
             case RequestType.JOIN:
             case RequestType.USER_STATUS:
@@ -359,6 +360,18 @@ export default class UnitConfigurator extends Component implements ServerCommuni
         this.unitItems.clear();
         this.shopItems.clear();
         this.hide();
+    }
+
+    protected manageRequestedActionTips(response: Response) {
+        const action = (response.data as ActionResultData).action;
+        if ((response.data as ActionResultData).actionResult.result !== ActionResultType.ACCOMPLISHED) {
+            return;
+        }
+        if (action.action === ActionType.EQUIP &&
+            this.state.userState.unit.quests[QUEST_IDS.QUEST_TRAINING] === UnitQuestStatus.COMPLETED &&
+            this.unitItems.get(action.itemUid!)?.data.type === ItemType.ARMOR) {
+            this.tips.showTip(GameTipKey.ARMOR_PROTECTION);
+        }
     }
 
     protected manageRequestedActionSound(response: Response) {

@@ -87,6 +87,22 @@
             </div>
         </b>
     </div>
+    <div id="scenario_popup" class="tips-popup darken-4 no-select hidden">
+        <b>
+            <div class="row" style="padding: 0; margin: 0;">
+                <div class="col">
+                    <img id="icon" style="height:80px;" />
+                </div>
+                <div class="col">
+                    <br>
+                    <div id="message_label" class="row grey-text text-lighten-3" style="margin: 0;"> </div>
+                </div>
+            </div>
+            <div class="center" style="margin-top: 6px; margin-bottom: 2px;">
+                <button id="button_ok" class="btn-small blue" style="height: 24px; line-height: 0;">ok</button><br>
+            </div>
+        </b>
+    </div>
     <div id="rules_popup" class="rules-popup darken-4 hidden no-select">
         <div class="row">
             <div class="col s12 white-text scrollbar-y" style="max-height: 500px;">
@@ -498,9 +514,9 @@
     <b><span id="label_user_number" class="grey-text right"
             style="padding-right: 12px; padding-top: 2px; font-size: 12px;"></span></b>
 </div>
-<div id="quest_log" class="quest-log-popup no-select hidden">
+<div id="quest_log" class="quest-log-popup no-select hidden" style="cursor: pointer;">
     <div class="row" style="padding: 0; margin: 0;">
-        <img id="quests_log_icon" class="right" src="./assets/icons/book.png" style="height: 32px; cursor: pointer;" />
+        <img id="quests_log_icon" class="right" src="./assets/icons/book.png" style="height: 32px;" />
     </div>
     <div class="row scrollbar-y" style="padding: 0; margin: 0; max-height: 550px;">
         <span id="quests_status_label" class="hidden grey-text text-lighten-3"></span>

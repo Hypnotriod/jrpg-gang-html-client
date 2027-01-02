@@ -220,6 +220,7 @@ export const MERCENARY_ICON: string = 'mercenary_icon';
 export const ICON_ROOM: string = 'icon_room';
 export const RULES_POPUP: string = 'rules_popup';
 export const TIPS_POPUP: string = 'tips_popup';
+export const SCENARIO_POPUP: string = 'scenario_popup';
 export const RULES_POPUP_SHADOW: string = 'rules_popup_shadow';
 export const TIPS_POPUP_SHADOW: string = 'tips_popup_shadow';
 export const SETTINGS_POPUP_SHADOW: string = 'settings_popup_shadow';

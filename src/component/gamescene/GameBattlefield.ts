@@ -85,12 +85,6 @@ export default class GameBattlefield extends GameBase {
             }
             targets.forEach(targetUid => {
                 const target: GameUnit = this.findUnitByUid(targetUid)!;
-                if (target.uid === playersUnit?.uid &&
-                    this.actionService.hasDamage(unitActionResult.result, targetUid) &&
-                    target.inventory.armor?.some(a => a?.equipped)
-                ) {
-                    this.tips.showTip(GameTipKey.ARMOR_PROTECTION);
-                }
                 this.spots[target.position.x][target.position.y].updateWithActionResult(unitActionResult.result, targetUid, item, ammo);
             })
         } else if (endRoundResult?.damage) {

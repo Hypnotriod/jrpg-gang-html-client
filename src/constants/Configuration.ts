@@ -429,6 +429,11 @@ export const BASE_UNIT_DESCRIPTIONS: { [key: string]: any } = {
 
 export const SCENARIO_IDS = {
     TRAINING: 'scenario-training',
+    FORGOTTEN_RUINS: 'forgotten-ruins-01',
+    CURSED_SWAMP: 'cursed-swamp-01',
+    DEMONIC_FOREST: 'demonic-forest-01',
+    ORCS_CAMP: 'orcs-camp-01',
+    DRAGONS_LAIR: 'dragons-lair-01',
 }
 
 export const ACHIEVEMENT_IDS = {
@@ -441,12 +446,12 @@ export const QUEST_IDS = {
 }
 
 export const FLOOR_TILES: any = {
-    'training-01': 'tile-floor-04',
-    'forgotten-ruins-01': 'tile-floor-01',
-    'cursed-swamp-01': 'tile-floor-02',
-    'demonic-forest-01': 'tile-floor-05',
-    'orcs-camp-01': 'tile-floor-04',
-    'dragons-lair-01': 'tile-floor-03',
+    [SCENARIO_IDS.TRAINING]: 'tile-floor-04',
+    [SCENARIO_IDS.FORGOTTEN_RUINS]: 'tile-floor-01',
+    [SCENARIO_IDS.CURSED_SWAMP]: 'tile-floor-02',
+    [SCENARIO_IDS.DEMONIC_FOREST]: 'tile-floor-05',
+    [SCENARIO_IDS.ORCS_CAMP]: 'tile-floor-04',
+    [SCENARIO_IDS.DRAGONS_LAIR]: 'tile-floor-03',
 };
 
 export const RESIZE_CONFIG: ComponentResizeConfig = {

@@ -10,7 +10,7 @@ import { RequestType } from '../../dto/requests';
 import { QuestsStatusData, Response, ResponseStatus } from '../../dto/responses';
 import Container from '../ui/container/Container';
 import { component } from '../decorator/decorator';
-import Button from '../ui/button/Button';
+import { SoundName, SoundService } from '../../service/SoundService';
 
 @singleton()
 @injectable()
@@ -21,7 +21,7 @@ export default class QuestLog extends Component implements ServerCommunicatorHan
     @component(QUESTS_STATUS_LABEL)
     private readonly questsStatusLabel: Container;
     @component(QUESTS_LOG_ICON)
-    private readonly questsLogIcon: Button;
+    private readonly questsLogIcon: Container;
 
     constructor(
         private readonly communicator: ServerCommunicatorService,
@@ -34,11 +34,12 @@ export default class QuestLog extends Component implements ServerCommunicatorHan
         this.communicator.subscribe([
             RequestType.QUESTS_STATUS,
         ], this);
-        this.questsLogIcon.onClick = target => this.onQuestLogIconClick();
+        this.view.onclick = e => this.onQuestLogIconClick();
         this.questsStatusLabel.hide();
     }
 
     protected async onQuestLogIconClick(): Promise<void> {
+        SoundService.play(SoundName.CLICK);
         if (!this.questsStatusLabel.visible) {
             if (!this.questsStatus) {
                 this.communicator.sendMessage(RequestType.QUESTS_STATUS);

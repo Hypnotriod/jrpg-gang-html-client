@@ -28,6 +28,7 @@ import GameLogRenderer from '../../service/GameLogRenderer';
 import { Chat } from '../ui/chat/Chat';
 import QuestLog from '../quests/QuestLog';
 import { startLoaderAnimation, stopLoaderAnimation, timeout } from '../../utils/utils';
+import { ScenarioPopup } from '../ui/popup/ScenarioPopup';
 
 @injectable()
 @singleton()
@@ -69,6 +70,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
         private readonly state: GameStateService,
         private readonly tips: TipsPopup,
         private readonly achievementPopup: AchievementPopup,
+        private readonly scenarioPopup: ScenarioPopup,
         private readonly actionService: ActionService) {
         super(state, actionService);
     }
@@ -204,11 +206,17 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
         if (this.state.gameState?.nextPhase === GamePhase.PREPARE_UNIT) {
             SoundService.play(SoundName.DOOR);
             SoundService.play(SoundName.BATTLE_START, { delay: 0.4 });
+            this.scenarioPopup.showForNextSpot(this.state.gameState.spot.code, this.state.gameState.state.spotNumber);
         }
         SoundService.play(MusicName.DRONE_CAVE, { skipIfPlaying: true, loop: true });
         SoundService.stop(MusicName.DRONE_MAIN, { fade: 0.2 });
-        if (this.state.gameState.nextPhase === GamePhase.PREPARE_UNIT && !this.playersUnit().achievements[ACHIEVEMENT_IDS.TRAINING_COMPLETED]) {
-            this.tips.showTip(GameTipKey.COMBAT_PHASE);
+        if (this.state.gameState.nextPhase === GamePhase.PREPARE_UNIT) {
+            const units = this.state.gameState.spot.battlefield.units;
+            if (!this.playersUnit().achievements[ACHIEVEMENT_IDS.TRAINING_COMPLETED]) {
+                this.tips.showTip(GameTipKey.COMBAT_PHASE);
+            } else if (units.filter(u => u.faction === GameUnitFaction.PARTY).length > 1) {
+                this.tips.showTip(GameTipKey.SWAP_PLACES);
+            }
         }
     }
 
@@ -246,6 +254,7 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
             this.destroy();
             SoundService.play(SoundName.DOOR);
             SoundService.play(SoundName.BATTLE_START, { delay: 0.7 });
+            this.scenarioPopup.showForNextSpot(this.state.gameState.spot.code, this.state.gameState.state.spotNumber);
         }
         if ((this.state.gameState.nextPhase === GamePhase.SPOT_COMPLETE ||
             this.state.gameState.nextPhase === GamePhase.SCENARIO_COMPLETE) &&
@@ -289,10 +298,6 @@ export default class GameScene extends GameBase implements ServerCommunicatorHan
                 break;
             case GamePhase.SCENARIO_COMPLETE:
             case GamePhase.PREPARE_UNIT:
-                const units = this.state.gameState.spot.battlefield.units;
-                if (units.filter(u => u.faction === GameUnitFaction.PARTY).length > 1) {
-                    this.tips.showTip(GameTipKey.SWAP_PLACES);
-                }
                 break;
             default:
                 if (!playersUnit.achievements[ACHIEVEMENT_IDS.TRAINING_COMPLETED]) {
